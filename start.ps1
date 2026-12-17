@@ -23,6 +23,11 @@ if (-not $serial) {
     if (-not $QuickBoot) { $emuArgs += '-no-snapshot' }
     # System changes (name, model, boot animation) live in a writable copy of the system image.
     if ($rootable) { $emuArgs += '-writable-system' }
+    # The emulator needs its RAM in real memory; when Windows has to page it out, frames halve.
+    $freeMb = [int]((Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory / 1KB)
+    if ($freeMb -lt 3000) {
+        Write-Warning "Only $freeMb MB of memory is free. The emulator will stutter; close heavy programs (browser tabs, IDEs) for smooth motion."
+    }
     Write-Host "Starting $AzhalName..."
     # The emulator can stall at startup when it has nowhere to write its log, so give it files.
     Start-Process -FilePath "$sdk\emulator\emulator.exe" -ArgumentList $emuArgs -WindowStyle Hidden `

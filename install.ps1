@@ -44,7 +44,7 @@ Copy-Item "$PSScriptRoot\skin\azhal_phone\*" $skinDir -Force
 
 # --- size the virtual hardware to this computer ------------------------------
 $ramGb = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
-$ram = if ($ramGb -ge 24) { 4096 } elseif ($ramGb -ge 12) { 2560 } else { 2048 }
+$ram = if ($ramGb -ge 24) { 4096 } elseif ($ramGb -ge 12) { 2560 }   # the emulator raises anything lower to 2560 for this image else { 2048 }
 $threads = [Environment]::ProcessorCount
 $cores = [math]::Max(2, [math]::Min(4, [int]($threads / 2)))
 
